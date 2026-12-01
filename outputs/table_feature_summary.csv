@@ -1,0 +1,15 @@
+,mean,std,min,max
+Down,1.82,0.84,1.0,4.0
+Yards to go,8.45,3.93,1.0,40.0
+Yards to end zone,51.11,24.18,1.0,99.0
+Quarter,2.56,1.13,1.0,5.0
+Game sec. left,1736.37,1047.27,0.0,3600.0
+Half sec. left,839.77,543.65,0.0,1800.0
+Score diff.,-1.56,10.01,-56.0,50.0
+Shotgun,0.7,0.46,0.0,1.0
+No huddle,0.1,0.3,0.0,1.0
+Goal to go,0.06,0.24,0.0,1.0
+Off. timeouts,2.63,0.71,0.0,3.0
+Def. timeouts,2.66,0.65,0.0,3.0
+Win probability,0.5,0.29,0.0,1.0
+Home team,0.5,0.5,0.0,1.0
