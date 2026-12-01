@@ -1,0 +1,232 @@
+{
+  "preprocessing": {
+    "raw_rows": 99099,
+    "run_pass_rows": 71035,
+    "after_filters": 70775,
+    "missing_before": {},
+    "final_rows": 70775,
+    "train_rows": 35301,
+    "test_rows": 35474
+  },
+  "eda": {
+    "pass_rate_overall": 0.5784952313670081,
+    "pass_rate_by_season": {
+      "2022": 0.575,
+      "2023": 0.5819
+    },
+    "pass_rate_shotgun": {
+      "0": 0.2956,
+      "1": 0.6978
+    },
+    "pass_rate_down_dist": {
+      "1-2": {
+        "1": 0.265,
+        "2": 0.341,
+        "3": 0.38,
+        "4": 0.396
+      },
+      "3-5": {
+        "1": 0.343,
+        "2": 0.463,
+        "3": 0.815,
+        "4": 0.858
+      },
+      "6-10": {
+        "1": 0.483,
+        "2": 0.636,
+        "3": 0.882,
+        "4": 0.923
+      },
+      "11+": {
+        "1": 0.687,
+        "2": 0.771,
+        "3": 0.854,
+        "4": 0.888
+      }
+    },
+    "corr_with_pass": {
+      "Down": 0.193,
+      "Yards to go": 0.123,
+      "Yards to end zone": 0.058,
+      "Quarter": 0.012,
+      "Game sec. left": -0.03,
+      "Half sec. left": -0.079,
+      "Score diff.": -0.132,
+      "Shotgun": 0.372,
+      "No huddle": 0.063,
+      "Goal to go": -0.046,
+      "Off. timeouts": -0.105,
+      "Def. timeouts": -0.037,
+      "Win probability": -0.174,
+      "Home team": -0.008
+    }
+  },
+  "results": {
+    "Baseline: always pass": {
+      "accuracy": 0.5819473417150589
+    },
+    "Baseline: simple rule": {
+      "accuracy": 0.6195523481986808,
+      "f1": 0.7474267320432684,
+      "rule": "pass if shotgun OR 3rd down OR 8+ yards to go"
+    },
+    "Logistic Regression": {
+      "best_params": {
+        "clf__C": 0.01
+      },
+      "cv_auc": 0.7623844580827916,
+      "train_accuracy": 0.7073170731707317,
+      "accuracy": 0.7056153802785139,
+      "precision": 0.7067407077135098,
+      "recall": 0.8446037589614416,
+      "f1": 0.7695465077788811,
+      "roc_auc": 0.7599441069053223,
+      "fit_seconds": 1.8
+    },
+    "k-Nearest Neighbors": {
+      "best_params": {
+        "clf__n_neighbors": 75,
+        "clf__weights": "uniform"
+      },
+      "cv_auc": 0.7684408534113931,
+      "train_accuracy": 0.7150788929492082,
+      "accuracy": 0.70860348424198,
+      "precision": 0.7182299385983485,
+      "recall": 0.8215946521991863,
+      "f1": 0.7664429833480196,
+      "roc_auc": 0.7686225455374043,
+      "fit_seconds": 66.8
+    },
+    "Random Forest": {
+      "best_params": {
+        "max_depth": 12,
+        "min_samples_leaf": 5
+      },
+      "cv_auc": 0.786540268175259,
+      "train_accuracy": 0.7408288717033512,
+      "accuracy": 0.7173704685121497,
+      "precision": 0.7255118511596296,
+      "recall": 0.8273590389459408,
+      "f1": 0.7730955506268954,
+      "roc_auc": 0.7865782524230238,
+      "fit_seconds": 110.7
+    },
+    "Gradient Boosting": {
+      "best_params": {
+        "learning_rate": 0.05,
+        "max_depth": 8,
+        "max_iter": 200
+      },
+      "cv_auc": 0.7875192656916837,
+      "train_accuracy": 0.7326421347837172,
+      "accuracy": 0.7193437447144387,
+      "precision": 0.7396842482956584,
+      "recall": 0.7988761867855066,
+      "f1": 0.768141592920354,
+      "roc_auc": 0.7873147332887105,
+      "fit_seconds": 11.0
+    }
+  },
+  "accuracy_by_down": {
+    "Logistic Regression": {
+      "1": 0.6485908649173955,
+      "2": 0.7044003744999574,
+      "3": 0.8209735818693845,
+      "4": 0.7466986794717887
+    },
+    "k-Nearest Neighbors": {
+      "1": 0.6542921930677033,
+      "2": 0.6997191250319176,
+      "3": 0.8229851146573689,
+      "4": 0.8163265306122449
+    },
+    "Random Forest": {
+      "1": 0.6597343699384516,
+      "2": 0.7100178738616052,
+      "3": 0.8362612310580663,
+      "4": 0.8247298919567827
+    },
+    "Gradient Boosting": {
+      "1": 0.6597991577583414,
+      "2": 0.7166567367435527,
+      "3": 0.8367976398015288,
+      "4": 0.8091236494597839
+    }
+  },
+  "best_model": "Gradient Boosting",
+  "permutation_importance": {
+    "Quarter": -0.0,
+    "Goal to go": 0.0003,
+    "Def. timeouts": 0.0003,
+    "Home team": 0.0005,
+    "Score diff.": 0.0008,
+    "Off. timeouts": 0.0012,
+    "No huddle": 0.0013,
+    "Game sec. left": 0.0069,
+    "Yards to end zone": 0.0069,
+    "Half sec. left": 0.0148,
+    "Win probability": 0.0314,
+    "Yards to go": 0.0508,
+    "Down": 0.0656,
+    "Shotgun": 0.1054
+  },
+  "lr_coefficients": {
+    "Win probability": -0.427,
+    "Off. timeouts": -0.151,
+    "Quarter": -0.131,
+    "Game sec. left": -0.075,
+    "Half sec. left": -0.027,
+    "Def. timeouts": 0.003,
+    "Yards to end zone": 0.049,
+    "Goal to go": 0.065,
+    "Home team": 0.067,
+    "No huddle": 0.088,
+    "Score diff.": 0.161,
+    "Yards to go": 0.46,
+    "Down": 0.488,
+    "Shotgun": 0.618
+  },
+  "calibration_deciles": [
+    [
+      0.177,
+      0.158
+    ],
+    [
+      0.313,
+      0.294
+    ],
+    [
+      0.376,
+      0.38
+    ],
+    [
+      0.479,
+      0.48
+    ],
+    [
+      0.547,
+      0.555
+    ],
+    [
+      0.633,
+      0.627
+    ],
+    [
+      0.724,
+      0.727
+    ],
+    [
+      0.802,
+      0.807
+    ],
+    [
+      0.87,
+      0.879
+    ],
+    [
+      0.916,
+      0.913
+    ]
+  ],
+  "test_pass_rate": 0.5819473417150589
+}
